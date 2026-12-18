@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A goals-first career assessment: pick life goals, take stock of where you are, see the gap and a roadmap, then score every company or path you're considering.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Career path scorecard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: sticky step bar over a work column plus a live side panel that shows what your answers imply so far. */
+:root{
+  --bg:#F3F4F8; --surface:#FFFFFF; --sunk:#E9EBF2; --line:#D8DBE6; --ink:#161925; --muted:#5A6073;
+  --accent:#2C49C9; --accent-ink:#FFFFFF; --accent-soft:#E2E7FB; --accent-mid:#8A9CE6;
+  --good:#1C7A46; --good-soft:#DDF1E5; --warn:#9A5D0B; --warn-soft:#FAEDD6; --bad:#B4372A; --bad-soft:#F8E0DC;
+  --h1:#EEF0F6; --h2:#D6DCF5; --h3:#AAB8EE; --h4:#6E86E0; --h5:#2C49C9; --h-ink-hi:#FFFFFF;
+  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10121A; --surface:#181B26; --sunk:#212533; --line:#2D3244; --ink:#E7E9F1; --muted:#99A0B5;
+  --accent:#8DA2FF; --accent-ink:#0D1433; --accent-soft:#232B52; --accent-mid:#4E5FA8;
+  --good:#5ECB8C; --good-soft:#16301F; --warn:#E7B060; --warn-soft:#3A2B12; --bad:#F2897A; --bad-soft:#3E1D19;
+  --h1:#1D2130; --h2:#252E55; --h3:#34428A; --h4:#5268C4; --h5:#8DA2FF; --h-ink-hi:#0D1433;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10121A; --surface:#181B26; --sunk:#212533; --line:#2D3244; --ink:#E7E9F1; --muted:#99A0B5;
+  --accent:#8DA2FF; --accent-ink:#0D1433; --accent-soft:#232B52; --accent-mid:#4E5FA8;
+  --good:#5ECB8C; --good-soft:#16301F; --warn:#E7B060; --warn-soft:#3A2B12; --bad:#F2897A; --bad-soft:#3E1D19;
+  --h1:#1D2130; --h2:#252E55; --h3:#34428A; --h4:#5268C4; --h5:#8DA2FF; --h-ink-hi:#0D1433;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-0.01em}
+h1{font-size:1.6rem;font-weight:800}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1.02rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-block:14px 8px}
+.save-state{font-size:.8rem;color:var(--muted)}
+.steps{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.steps button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid transparent;background:none;padding:7px 12px 7px 8px;border-radius:8px;color:var(--muted);font-weight:500}
+.steps button .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sunk);font-family:var(--f-mono);font-size:.75rem;font-weight:600}
+.steps button[aria-selected="true"]{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.steps button[aria-selected="true"] .n{background:var(--accent);color:var(--accent-ink)}
+.steps .count{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.phase{flex:none;align-self:center;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:0 4px 0 10px;font-weight:600}
+.phase:first-child{padding-left:0}
+
+main{padding-block:24px 64px}
+.split{display:grid;gap:24px}
+.split>*{min-width:0}
+@media (min-width:940px){.split{grid-template-columns:minmax(0,1fr) 340px}.split aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 118px);align-self:start;max-height:calc(100vh - 140px);overflow:auto}}
+.intro{display:grid;gap:6px;max-width:70ch;margin-bottom:18px}
+.banner{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--warn-soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem}
+.nextbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:20px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px;align-content:start}
+aside>.panel+.panel,.stack>.panel+.panel{margin-top:14px}
+.group{margin-top:22px}
+.group:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-block:12px;border-top:1px solid var(--line)}
+.row .txt{flex:1 1 240px;min-width:0}
+.row .label{font-weight:600}
+.row .hint{font-size:.85rem;color:var(--muted)}
+.q{padding-block:14px;border-top:1px solid var(--line);display:grid;gap:8px}
+.q .qt{font-weight:600}
+.secttl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.why{font-size:.82rem;color:var(--muted);max-width:74ch}
+.why a{color:var(--muted)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.88rem;line-height:1.3}
+.chip:hover{border-color:var(--accent-mid)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.chip.t-good[aria-pressed="true"]{background:var(--good-soft);border-color:var(--good)}
+.chip.t-bad[aria-pressed="true"]{background:var(--bad-soft);border-color:var(--bad)}
+.chip.t-unk[aria-pressed="true"]{background:var(--sunk);border-color:var(--muted)}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none;background:var(--surface)}
+.seg button{border:0;border-left:1px solid var(--line);background:none;padding:6px 10px;font-size:.84rem;min-width:44px;color:var(--muted)}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:var(--sunk)}
+.seg.w button[aria-pressed="true"][data-v="0"]{background:var(--sunk);color:var(--ink);font-weight:600}
+.seg.w button[aria-pressed="true"][data-v="1"]{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.seg.w button[aria-pressed="true"][data-v="2"]{background:var(--accent-mid);color:var(--ink);font-weight:600}
+.seg.w button[aria-pressed="true"][data-v="3"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.seg.w button[aria-pressed="true"][data-v="4"]{background:var(--ink);color:var(--surface);font-weight:700}
+.seg.s button{font-family:var(--f-mono);min-width:38px;position:relative}
+.seg.s button[aria-pressed="true"],.seg.g button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.seg.s button.typ::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor;opacity:.55}
+
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.tag.you{background:var(--accent-soft);color:var(--accent)}
+.tag.ans{background:var(--good-soft);color:var(--good)}
+.tag.must{background:var(--ink);color:var(--surface)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.info{background:var(--accent-soft);color:var(--accent)}
+.pill.none{background:var(--sunk);color:var(--muted)}
+
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;font-weight:600;font-size:.9rem}
+.btn:hover{border-color:var(--accent-mid)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{color:var(--bad)}
+.btn.small{padding:5px 10px;font-size:.82rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+
+.barlist{display:grid;gap:10px}
+.bl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline}
+.bl-row .nm{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.bl-row .val{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:600}
+.bar{grid-column:1/-1;height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bl-row.top .bar i{background:var(--ink)}
+
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;align-content:start;min-width:0}
+.card.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.card-head{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.card-head>div{min-width:0}
+.field{display:grid;gap:4px}
+.field label,.flabel{font-size:.78rem;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px}
+.field textarea{min-height:60px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.checklist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.checklist li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;font-size:.9rem}
+.checklist li span:first-child{min-width:0}
+
+ol.road{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:road}
+ol.road li{position:relative;padding:0 0 18px 38px;counter-increment:road}
+ol.road li::before{content:counter(road);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-family:var(--f-mono);font-size:.8rem;font-weight:600}
+ol.road li::after{content:"";position:absolute;left:12px;top:28px;bottom:2px;width:2px;background:var(--line)}
+ol.road li:last-child{padding-bottom:0}
+ol.road li:last-child::after{display:none}
+ol.road b{display:block}
+
+.optpick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.assess-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.kpis{display:flex;gap:20px;flex-wrap:wrap}
+.kpi{display:grid}
+.kpi b{font-family:var(--f-mono);font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+.verdict{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:10px;margin-bottom:18px}
+.verdict h2{font-size:1.6rem}
+.verdict p{max-width:74ch}
+.res-grid{display:grid;gap:14px}
+@media (min-width:860px){.res-grid{grid-template-columns:1fr 1fr}}
+.res-grid>*{min-width:0}
+ul.clean{margin:0;padding-left:18px;display:grid;gap:4px}
+ul.clean li{font-size:.9rem}
+.flag-bad{color:var(--bad)} .flag-warn{color:var(--warn)} .flag-good{color:var(--good)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.heat{border-collapse:collapse;width:100%;font-size:.85rem}
+table.heat th,table.heat td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.heat thead th{font-weight:600;color:var(--muted);font-size:.78rem}
+table.heat td.c,table.heat th.c{text-align:center}
+table.heat td.c{font-family:var(--f-mono);font-weight:600;min-width:72px}
+.h1{background:var(--h1)} .h2{background:var(--h2)} .h3{background:var(--h3)} .h4{background:var(--h4);color:var(--h-ink-hi)} .h5{background:var(--h5);color:var(--h-ink-hi)}
+table.heat tfoot td{font-weight:700;border-bottom:0}
+
+.sources{columns:2 280px;column-gap:24px;padding-left:18px;margin:0}
+.sources li{margin-bottom:6px;font-size:.88rem;break-inside:avoid}
+.empty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+textarea.io{width:100%;min-height:110px;font-family:var(--f-mono);font-size:.78rem;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:10px;font-size:.9rem;z-index:20;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:no-preference){.chip,.seg button,.btn,.card{transition:background-color .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <h1>Career path scorecard</h1>
+      <span class="save-state" id="saveState">Saved in this browser</span>
+    </div>
+    <nav class="steps" role="tablist" aria-label="Assessment steps" id="steps"></nav>
+  </div>
+</header>
+<main class="wrap" id="main"><p class="muted">Loading the assessment…</p></main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ================= Research sources ================= */
+const SRC={
+  yc:{n:"Y Combinator, How to pick the right startup to work for",u:"https://www.ycombinator.com/blog/how-to-pick-the-right-startup-to-work-for"},
+  fr:{n:"First Round Review, From BigCo to startup: 20 tips",u:"https://review.firstround.com/from-bigco-to-startup-20-tips-for-evaluating-early-stage-companies-and-making-the-leap"},
+  np:{n:"Nextplay, How to choose which startup to join",u:"https://nextplayso.substack.com/p/how-to-choose-which-startup-to-join"},
+  gil:{n:"Elad Gil, Career decisions",u:"https://blog.eladgil.com/p/career-decisions"},
+  pe:{n:"The Pragmatic Engineer, Working at a startup vs in big tech",u:"https://blog.pragmaticengineer.com/working-at-a-startup-vs-in-big-tech/"},
+  hol:{n:"Holloway Guide to Equity Compensation, Questions candidates can ask",u:"https://holloway.com/g/equity-compensation/sections/questions-candidates-can-ask"},
+  wf:{n:"Wellfound, 30 questions to ask before joining a startup",u:"https://wellfound.com/blog/30-questions-to-ask-before-joining-a-startup"},
+  wfc:{n:"Wellfound, Startup vs corporate",u:"https://wellfound.com/blog/startup-vs-corporate"},
+  blank:{n:"Steve Blank, Am I a founder?",u:"https://steveblank.com/2009/06/11/am-i-founder-the-adventure-of-a-lifetime/"},
+  ycp:{n:"Y Combinator, Three paths: founder, executive or employee",u:"https://ycombinator.com/blog/three-paths-in-the-tech-industry-founder-executive-or-employee"},
+  ore:{n:"O'Reilly, Should I start a company or work for one?",u:"https://oreilly.com/ideas/taking-the-plunge"},
+  k80:{n:"80,000 Hours, Early-stage startup employee",u:"https://80000hours.org/career-reviews/startup-early-employee/"},
+  carta:{n:"Carta, Joining as employee 4 to 10 for equity",u:"https://carta.com/data/linkedin-startup-early-employee-equity-risk/"},
+  hi:{n:"Hello Interview, Should I join a startup or big tech?",u:"https://hellointerview.substack.com/p/should-i-join-a-start-up-or-big-tech"},
+  sif:{n:"Sifted, Joining a startup",u:"https://sifted.eu/articles/joining-a-startup-in-2023"},
+};
+
+/* ================= Paths ================= */
+const ARCH=[
+  {id:"bigtech",name:"Big tech",sub:"Large public tech company"},
+  {id:"early",name:"Early startup",sub:"Seed to Series A, under ~50 people"},
+  {id:"growth",name:"Growth startup",sub:"Series B or later, scaling"},
+  {id:"established",name:"Established company",sub:"Bank, retail, healthcare, industrial"},
+  {id:"consulting",name:"Consulting or finance",sub:"Consulting, banking, Big 4, PE"},
+  {id:"founder",name:"Found a company",sub:"Start your own startup"},
+  {id:"indie",name:"Solo or freelance",sub:"Contracting, indie products"},
+];
+const GROUP={bigtech:"corp",established:"corp",consulting:"corp",early:"startup",growth:"startup",founder:"founder",indie:"indie"};
+const AIDX=id=>ARCH.findIndex(a=>a.id===id);
+const archName=id=>(ARCH[AIDX(id)]||{}).name||id;
+
+/* ================= Factors: typical score per path (order = ARCH) ================= */
+const CATS=[
+ {id:"money",name:"Money",items:[
+  {id:"cash",label:"Cash pay now",hint:"Base salary and bonus you can count on this year",d:[5,2,4,3,5,1,2]},
+  {id:"upside",label:"Upside",hint:"Equity, profit share or ownership that could pay off big",d:[3,4,3,1,2,5,3]},
+  {id:"stability",label:"Steady income and benefits",hint:"Same money every month, health cover, retirement match, leave",d:[5,2,4,5,4,1,1]},
+ ]},
+ {id:"growth",name:"Learning and growth",items:[
+  {id:"speed",label:"Learning speed",hint:"How many new problems you face each month",d:[3,5,4,2,4,5,4]},
+  {id:"mentor",label:"Mentorship and training",hint:"Senior people who teach you, plus formal programs",d:[4,2,3,4,5,1,1]},
+  {id:"depth",label:"Depth and craft bar",hint:"World-class standards in your specialty",d:[5,3,4,3,4,2,3]},
+  {id:"breadth",label:"Breadth of exposure",hint:"Touching product, sales, ops and hiring, not one slice",d:[2,5,3,2,4,5,4]},
+ ]},
+ {id:"capital",name:"Career capital",items:[
+  {id:"network",label:"Network",hint:"The people you work with, plus founders, investors and alumni. Elad Gil ranks this first.",d:[4,3,4,3,5,3,2]},
+  {id:"trajectory",label:"Growth trajectory",hint:"A fast-growing company or market that keeps creating new roles for you",d:[3,3,4,2,3,3,2]},
+  {id:"optionality",label:"Optionality",hint:"Opens doors to other roles, industries or founding later",d:[4,4,4,2,5,3,3]},
+  {id:"brand",label:"Resume brand",hint:"A name that gets your next application read",d:[5,2,4,3,5,2,1]},
+  {id:"proof",label:"Proof of work",hint:"Things you can point to and say: I built that",d:[2,5,4,2,2,5,5]},
+ ]},
+ {id:"own",name:"Ownership",items:[
+  {id:"scope",label:"Scope and ownership",hint:"Responsibility beyond your title; outcomes are yours",d:[2,5,4,2,3,5,4]},
+  {id:"autonomy",label:"Speed and autonomy",hint:"Few approval layers; decisions in hours, not weeks",d:[2,5,3,1,2,5,5]},
+ ]},
+ {id:"meaning",name:"Meaning and impact",items:[
+  {id:"mission",label:"Mission you care about",hint:"The problem matters to you personally",d:[3,4,3,3,2,5,4]},
+  {id:"reach",label:"Reach",hint:"How many people your work touches",d:[5,2,4,3,3,1,1]},
+ ]},
+ {id:"safety",name:"Security",items:[
+  {id:"security",label:"Job security",hint:"Low risk of layoffs or the company dying",d:[4,1,3,5,4,1,2]},
+  {id:"visa",label:"Visa support",hint:"Sponsorship and the legal team to back it",d:[5,2,4,4,5,1,1]},
+ ]},
+ {id:"life",name:"Lifestyle",items:[
+  {id:"hours",label:"Sustainable hours",hint:"A week you could keep up for years",d:[4,1,3,4,1,1,3]},
+  {id:"flex",label:"Flexibility and location",hint:"Control over your calendar and where you live",d:[3,3,3,2,1,4,5]},
+  {id:"stress",label:"Low chronic stress",hint:"Few existential emergencies",d:[4,2,3,4,1,1,3]},
+ ]},
+ {id:"people",name:"People and culture",items:[
+  {id:"manager",label:"Great manager",hint:"Someone who invests in you. For founders: advisors and investors.",d:[3,3,3,3,3,2,1]},
+  {id:"peers",label:"Strong peers",hint:"People better than you at things you care about",d:[5,4,4,3,5,2,1]},
+  {id:"culture",label:"Low politics",hint:"Credit goes to the work, not to visibility games",d:[2,4,3,2,3,5,5]},
+ ]},
+];
+const FAC={}; CATS.forEach(c=>c.items.forEach(f=>{FAC[f.id]={...f,cat:c.id}}));
+const FIDS=Object.keys(FAC);
+const W_LBL=["Skip","Low","Med","High","Must"];
+const W_VAL=[0,1,2,3,5];
+
+/* ================= Life goals ================= */
+/* needs: which factors a role must give you to move toward this goal.
+   ready: current-state questions that measure how close you are.
+   path: advice by readiness (low, partway, close). road: three stages toward the goal. */
+const GOALS=[
+ {id:"founder",name:"Start my own company",hint:"Build something that is mine",
+  targets:["A side business","A profitable small company","A venture-backed startup"],
+  needs:{breadth:2,network:2,scope:2,proof:1,speed:1,upside:1,optionality:1},
+  ready:["f_idea","f_sold","f_cof","f_early","netNow","savings"],
+  path:["Build founder skills before you found. Join an early startup (under ~50 people) for 2–3 years and sit close to the founders: learn to sell, hire and ship. Keep a side project going to find your problem.",
+        "Close the gaps below while you're still paid. Talk to 30+ potential customers, find a cofounder you've already worked with, and save 12+ months of expenses.",
+        "You have most of what founders need. Set a runway budget and a stop date, then start."],
+  road:["Early startup, or any role with wide scope near the founders","Side project with real users; test a cofounder on it","Found the company"],src:"blank"},
+ {id:"leader",name:"Lead a team or organization",hint:"Manage people and own a function",
+  targets:["Manager","Director or VP","Executive"],
+  needs:{scope:2,trajectory:2,manager:1,mentor:1,network:1},
+  ready:["l_mgd","l_xteam","stage"],
+  path:["Get scope before titles. Pick a fast-growing team where new roles open up, and ask to lead a project or mentor interns in year one.",
+        "Look for a role with direct reports, or a team growing fast enough that management roles will open within a year.",
+        "Target the next level: manager of managers, or head of a function at a growth-stage company."],
+  road:["Fast-growing team where you lead a project","First direct reports","Manager of managers or head of a function"],src:"gil"},
+ {id:"expert",name:"Become a top expert in my craft",hint:"Be the person others come to",
+  targets:["Senior individual contributor","Staff or principal","A known name in my field"],
+  needs:{depth:2,peers:2,mentor:1,brand:1},
+  ready:["e_depth","e_public","brandNow"],
+  path:["Pick one specialty and go where the craft bar is highest: a strong technical team with senior people you can learn from.",
+        "Go deeper and get visible. Own the hardest problems on your team and write or speak about them.",
+        "Optimize for hard problems and peers at your level. Your reputation now comes from public work more than employer brand."],
+  road:["Team with the highest craft bar you can join","Own the hardest problems; publish or speak","Staff-level role or a known name"],src:"pe"},
+ {id:"wealth",name:"Financial independence",hint:"Money stops being the constraint",
+  targets:["Comfortable and secure","$1M+ net worth","Never need to work again"],
+  needs:{cash:2,upside:1,stability:1},
+  ready:["w_pay","w_nw","w_rate"],
+  path:["Your biggest levers are income and savings rate. Favor high cash pay and save 30%+ before taking equity bets.",
+        "Keep a strong base and add upside: a growth-stage company with real equity, or big tech with good refreshers.",
+        "You have a cushion. You can take an equity-heavy bet, where one win compounds everything else."],
+  road:["Highest cash pay you can get; save 30%+","Add equity upside once you have 12+ months saved","Invested savings plus one meaningful equity win"],src:"pe"},
+ {id:"impact",name:"Work on a mission I care about",hint:"The work itself matters",
+  targets:["Climate","Health","Education","AI","Public sector","Another cause"],
+  needs:{mission:3,reach:1},
+  ready:["i_skills","i_people"],
+  path:["Build the skills and contacts the area needs first: a side project, volunteering, or a role next to the area.",
+        "Apply directly to the strongest teams in your area and use your contacts for introductions.",
+        "Choose the team with the most leverage on the problem, even if it pays less."],
+  road:["Build skills the cause needs, or join an adjacent team","Join a strong team working on it","Lead work that moves it"],src:"fr"},
+ {id:"family",name:"Family and relationships first",hint:"Career fits around the people I love",
+  targets:["Kids in the next few years","Support my parents","Be present for my partner"],
+  needs:{hours:2,stability:2,flex:1,stress:1,security:1},
+  ready:["fa_backstop","savings","oblig"],
+  path:["Protect stability: steady pay, good benefits, predictable hours. Hold risky bets until the family timeline is clearer.",
+        "A stable employer with flexible hours, or a well-funded later-stage company, keeps options open.",
+        "You have room for some risk. Keep hours sustainable and choose on your other goals."],
+  road:["Stable role with sane hours and good leave","Build savings and flexibility","Career that fits around family"],src:"hi"},
+ {id:"freedom",name:"Freedom over my time and place",hint:"I decide when and where I work",
+  targets:["Remote work","Own my schedule","Work for myself"],
+  needs:{flex:3,autonomy:2},
+  ready:["fr_remote","fr_clients","proofNow"],
+  path:["Build a portable skill and public proof of work. Remote-friendly employers come first; going solo comes later.",
+        "Look for remote-first teams, or start taking clients on the side to test demand.",
+        "You could go remote or solo now. Test it with one or two clients before you quit."],
+  road:["Remote-friendly employer","Side clients or a small product","Work fully on your own terms"],src:"wfc"},
+ {id:"location",name:"Live in a specific place",hint:"Where I live comes first",
+  targets:["Stay where I am","Move to a tech hub","Move abroad"],
+  needs:{flex:2,visa:1},
+  ready:["lo_jobs","fr_remote"],
+  path:["Few local jobs and work that's hard to do remotely: build a remote-ready skill, or plan the move around one strong offer.",
+        "Target employers with an office there or remote-first teams.",
+        "You can choose freely; location won't limit your options much."],
+  road:["Remote-ready skill or an employer with an office there","Move with a job in hand","Settled where you want to be"],src:"gil"},
+ {id:"immigrate",name:"Secure long-term residency",hint:"Stable immigration status",
+  targets:["A stable work visa","Green card or permanent residency","Citizenship"],
+  needs:{visa:3,security:2,stability:1},
+  ready:["im_status","im_left"],
+  path:["Immigration comes first. Favor large employers with strong legal teams and a record of sponsoring green cards. Avoid founding or freelancing until status is secure.",
+        "Stay with employers that sponsor reliably, and ask when they start the green card process.",
+        "Your status is secure, so you can choose on your other goals."],
+  road:["Employer with a strong sponsorship record","Start the green card process early","Permanent status, then any path"],src:null},
+ {id:"status",name:"Recognition and prestige",hint:"Respect from people I admire",
+  targets:["Respected in my company","Respected in my industry","Publicly known"],
+  needs:{brand:3,network:2},
+  ready:["brandNow","netNow"],
+  path:["Join the strongest brand you can. Brand matters most when your resume has no recognized names yet.",
+        "Add visible wins and public work on top of the brand you have.",
+        "After one or two strong brands, brand matters less. Recognition now comes from what you build."],
+  road:["Strongest brand you can join","Visible wins and public work","Recognition in your field"],src:"gil"},
+ {id:"health",name:"Health and low stress",hint:"A pace I can keep for decades",
+  targets:["A sustainable pace","Recover from burnout","Time for health goals"],
+  needs:{hours:2,stress:2,flex:1},
+  ready:["h_energy"],
+  path:["Recover first. Choose a calm team with sane hours; postpone high-intensity roles.",
+        "Choose roles with predictable hours, and protect the routines that keep you well.",
+        "You're in good shape. Keep the pace sustainable as you take on more."],
+  road:["Calm team with sane hours","Routines that hold up under pressure","A career at a pace you can keep"],src:"k80"},
+ {id:"learn",name:"Keep learning new things",hint:"Never get bored or stuck",
+  targets:["New skills every year","Switch fields","Become a broad generalist"],
+  needs:{speed:2,breadth:1,depth:1},
+  ready:["le_last"],
+  path:["It's been a while. Pick a role full of problems you haven't solved; small teams force fast learning.",
+        "Keep the pace up: rotate into a new area every year or two.",
+        "You're learning fast already. Pick roles that compound what you know."],
+  road:["Role full of problems you haven't solved","Rotate into a new area","A broad, compounding skill set"],src:"pe"},
+];
+const GMAP={}; GOALS.forEach(g=>GMAP[g.id]=g);
+const RANK_LBL=["Top","Important","Nice to have"];
+const HORIZON=["2–3 years","5 years","10 years"];
+const HZ_STAGES=[["Next 12 months","Years 1–2","Year 3"],["Next 2 years","Years 2–4","Year 5"],["Next 2–3 years","Years 3–7","Year 10"]];
+
+/* ================= Where you are now ================= */
+/* v: how much each answer counts toward readiness (0–1). goals: shown only for those goals. */
+const CUR_QS=[
+ {id:"stage",sec:"basics",q:"How long have you been working?",opts:["Student or new grad","1–4 years","5–10 years","10+ years"],v:[0,.33,.67,1]},
+ {id:"now",sec:"basics",q:"Where do you work now?",opts:["Student","Big tech","Startup","Established company","Consulting or finance","Self-employed","Between jobs"]},
+ {id:"skill",sec:"basics",q:"What is your core skill?",opts:["Engineering","Product","Design","Data or ML","Sales or BD","Operations or finance","Research","Marketing"]},
+ {id:"brandNow",sec:"built",q:"How many recognizable names are on your resume?",opts:["None yet","One","Two or more"],v:[0,.5,1]},
+ {id:"netNow",sec:"built",q:"How strong is your professional network?",opts:["Small","Decent in my field","Strong, including founders or investors"],v:[0,.5,1]},
+ {id:"proofNow",sec:"built",q:"What proof of work can you show?",opts:["Nothing public","Side projects","Shipped things many people use"],v:[0,.5,1]},
+ {id:"savings",sec:"money",q:"How many months of living expenses do you have saved?",opts:["Under 3","3–6","6–12","12 or more"],v:[0,.33,.67,1]},
+ {id:"oblig",sec:"money",q:"How heavy are your fixed obligations (dependents, loans, rent)?",opts:["Heavy","Some","Light"],v:[0,.5,1]},
+ {id:"visa",sec:"money",q:"Do you need visa sponsorship to work?",opts:["Yes","No"]},
+ {id:"hours",sec:"money",q:"What weekly hours could you sustain for a full year?",opts:["About 40","About 50","60 or more"]},
+ {id:"ambig",sec:"money",q:"How do you work best?",opts:["Clear structure and a mentor","A mix of structure and freedom","Figuring it out with little guidance"]},
+ // tailored to goals
+ {id:"f_idea",goals:["founder"],q:"Do you have a problem you're obsessed with solving?",opts:["Not yet","A few ideas","Yes, one I keep coming back to"],v:[0,.5,1]},
+ {id:"f_sold",goals:["founder"],q:"Have you ever sold something to a customer?",opts:["Never","A little","Yes, regularly"],v:[0,.5,1]},
+ {id:"f_cof",goals:["founder"],q:"Do you know someone you'd start a company with?",opts:["No","Maybe","Yes, someone I've worked with"],v:[0,.5,1]},
+ {id:"f_early",goals:["founder"],q:"Have you worked at a startup with under 50 people?",opts:["No","Briefly","Yes, a year or more"],v:[0,.5,1]},
+ {id:"l_mgd",goals:["leader"],q:"Have you managed people?",opts:["No","Mentored or led interns","1–3 direct reports","Managed managers"],v:[0,.33,.67,1]},
+ {id:"l_xteam",goals:["leader"],q:"Have you led a project across several teams?",opts:["No","Once","Several times"],v:[0,.5,1]},
+ {id:"e_depth",goals:["expert"],q:"How deep is your specialty today?",opts:["Generalist so far","Solid in one area","Go-to person on my team","Known outside my company"],v:[0,.33,.67,1]},
+ {id:"e_public",goals:["expert"],q:"Have you published, spoken or open-sourced work?",opts:["No","A little","Regularly"],v:[0,.5,1]},
+ {id:"w_pay",goals:["wealth"],q:"What is your yearly pay today?",opts:["Under $100k","$100–200k","$200–350k","$350k+"],v:[.1,.4,.75,1]},
+ {id:"w_nw",goals:["wealth"],q:"What is your net worth today?",opts:["Near zero or negative","Under $100k","$100k–$500k","$500k+"],v:[0,.3,.7,1]},
+ {id:"w_rate",goals:["wealth"],q:"How much of your income do you save?",opts:["Under 10%","10–30%","Over 30%"],v:[0,.5,1]},
+ {id:"i_skills",goals:["impact"],q:"Do you have skills the cause you care about needs?",opts:["Not yet","Some","Yes"],v:[0,.5,1]},
+ {id:"i_people",goals:["impact"],q:"Do you know people working on it?",opts:["No","A few","Many"],v:[0,.5,1]},
+ {id:"fa_when",goals:["family"],q:"When does family need more of your time?",opts:["Now","In 1–3 years","Later"]},
+ {id:"fa_backstop",goals:["family"],q:"Is there a second income in your household?",opts:["No","Partly","Yes"],v:[0,.5,1]},
+ {id:"fr_remote",goals:["freedom","location"],q:"Can your kind of work be done remotely?",opts:["Rarely","Sometimes","Fully"],v:[0,.5,1]},
+ {id:"fr_clients",goals:["freedom"],q:"Could you find paying work on your own next month?",opts:["No","Probably","Yes"],v:[0,.5,1]},
+ {id:"lo_jobs",goals:["location"],q:"Are there good jobs in your field where you want to live?",opts:["Few","Some","Many"],v:[0,.5,1]},
+ {id:"im_status",goals:["immigrate"],q:"What is your current status?",opts:["Student visa or OPT","Work visa (H-1B or similar)","Green card in process","Citizen or permanent resident"],v:[0,.33,.67,1]},
+ {id:"im_left",goals:["immigrate"],q:"How long is left on your current status?",opts:["Under 1 year","1–3 years","3+ years","Not applicable"],v:[0,.5,1,1]},
+ {id:"h_energy",goals:["health"],q:"How are your energy and health right now?",opts:["Running on empty","Okay","Strong"],v:[0,.5,1]},
+ {id:"le_last",goals:["learn"],q:"When did you last learn a big new skill?",opts:["Over 2 years ago","In the last 2 years","I'm learning one now"],v:[0,.5,1]},
+];
+const CQ={}; CUR_QS.forEach(q=>CQ[q.id]=q);
+const SECS=[["basics","The basics"],["built","What you've built so far"],["money","Money, time and constraints"]];
+
+/* ================= Due-diligence questions per option ================= */
+/* g: who sees it (option group, "all", or "goal:<id>"). not: option types to skip.
+   o: [answer, tone, factor scores this answer implies]. "Don't know yet" is added to each. */
+const QS=[
+ // tailored to goals
+ {id:"g_founder",g:["goal:founder"],not:["founder"],q:"Will this role show you how a company gets built: selling, hiring, fundraising?",why:"If you're unsure you want to found, joining a company that has raised its first round is a reasonable middle step.",src:"blank",
+  o:[["No, a narrow role","bad",{breadth:2}],["Some exposure","ok",{breadth:3}],["Yes, close to the founders","good",{breadth:5,network:4}]]},
+ {id:"g_leader",g:["goal:leader"],not:["founder","indie"],q:"Is there a realistic path to managing people here within 2 years?",why:"Fast growth creates internal openings. Ask how the last few managers were chosen.",src:"gil",
+  o:[["No","bad",{scope:2}],["Maybe","ok",{}],["Yes, the team is growing","good",{scope:4,trajectory:4}]]},
+ {id:"g_expert",g:["goal:expert"],q:"Will you work alongside the best people in your specialty?",why:"Specialized teams let you go deep in one domain.",src:"pe",
+  o:[["No","bad",{peers:2,depth:2}],["Some strong people","ok",{}],["Yes, a top team","good",{peers:5,depth:5}]]},
+ {id:"g_wealth",g:["goal:wealth"],q:"Compared with today, what is total yearly pay with equity at a realistic value?",why:"Value private equity conservatively. Payouts can take a decade.",src:"fr",
+  o:[["Lower","bad",{cash:2}],["About the same","ok",{}],["Much higher","good",{cash:5}]]},
+ {id:"g_impact",g:["goal:impact"],q:"Does this work directly move the cause you care about?",why:"Prioritize mission and people.",src:"fr",
+  o:[["No","bad",{mission:1}],["Indirectly","ok",{mission:3}],["Directly","good",{mission:5}]]},
+ {id:"g_family",g:["goal:family"],not:["founder","indie"],q:"Do people here actually use parental leave and flexible hours?",why:"Ask current employees, not the recruiter.",src:"np",
+  o:[["Rarely","bad",{hours:2,flex:2}],["Sometimes","ok",{}],["Yes, routinely","good",{hours:4,flex:4,stability:4}]]},
+ {id:"g_freedom",g:["goal:freedom","goal:location"],q:"Can you do this work remotely or on your own schedule?",why:"Remote flexibility is one of the trade-offs that varies most between companies.",src:"wfc",
+  o:[["No, in the office","bad",{flex:1}],["Hybrid","ok",{flex:3}],["Fully remote or flexible","good",{flex:5}]]},
+ {id:"g_imm",g:["goal:immigrate"],not:["founder","indie"],q:"Will they sponsor a green card, and how soon do they start?",why:"Large employers with in-house legal teams usually start earlier and more reliably. Get the timeline in writing.",src:null,
+  o:[["No, or unclear","bad",{visa:1}],["After 1–2 years","ok",{visa:3}],["Yes, starting soon","good",{visa:5}]]},
+ {id:"g_status",g:["goal:status"],q:"Would this name impress the people whose opinion you care about?",why:"Brand matters most when your resume has no recognized names yet.",src:"gil",
+  o:[["No","bad",{brand:2}],["Somewhat","ok",{}],["Yes","good",{brand:5}]]},
+ {id:"g_health",g:["goal:health"],q:"Do people on the team seem rested and healthy?",why:"Early startups usually mean longer hours and more stress than established companies; founding more so.",src:"k80",
+  o:[["No","bad",{stress:1,hours:2}],["Mixed","ok",{}],["Yes","good",{stress:4,hours:4}]]},
+ {id:"g_learn",g:["goal:learn"],q:"Will you be doing things you've never done before?",why:"Small teams without dedicated support functions force you to learn fast and ship new skills to production.",src:"pe",
+  o:[["Mostly the same as now","bad",{speed:2}],["Some new things","ok",{}],["Mostly new","good",{speed:5}]]},
+ // startups
+ {id:"s_runway",g:["startup"],q:"How many months of runway does it have at the current burn?",why:"Under 12 months needs deeper questions. Also check the last raise and the 409A.",src:"fr",
+  o:[["Under 12 months","bad",{security:1}],["12–24 months","ok",{security:2}],["24+ months","good",{security:3}],["Profitable","good",{security:4}]]},
+ {id:"s_growth",g:["startup"],q:"How fast is revenue growing year over year?",why:"Gil ranks market and growth rate second; growth creates new roles for you.",src:"gil",
+  o:[["Flat or shrinking","bad",{trajectory:1,upside:1}],["Pre-revenue","ok",{trajectory:2}],["Under 2x","ok",{trajectory:3}],["2–3x","good",{trajectory:4,upside:4}],["Over 3x","good",{trajectory:5,upside:5}]]},
+ {id:"s_pmf",g:["startup"],q:"Would customers be upset if the product disappeared?",why:"A product-market fit test. Red flag: no clear answer on who buys and why they stay.",src:"np",
+  o:[["No real evidence","bad",{upside:2}],["Some happy users","ok",{}],["Strong retention, or customers I spoke to","good",{}]]},
+ {id:"s_open",g:["startup"],q:"When you asked about revenue, burn and dilution, how open were they?",why:"Evasiveness about unit economics, runway or dilution is a red flag. Admitting unknowns is fine.",src:"fr",
+  o:[["Evasive","bad",{culture:2}],["Partial answers","ok",{}],["Fully open, pros and cons","good",{culture:4}]]},
+ {id:"s_founders",g:["startup"],q:"Would you learn from the founders and your hiring manager?",why:"Spend extra time on the CEO and your hiring manager.",src:"np",
+  o:[["Doubtful","bad",{mentor:1,manager:2}],["Probably","ok",{}],["Clearly, with a track record","good",{mentor:4,manager:4}]]},
+ {id:"s_leavers",g:["startup"],q:"Who has left in the last year, and why?",why:"Recent departures tell you what the pitch leaves out.",src:"np",
+  o:[["Several senior people","bad",{culture:2,security:2}],["Normal turnover","ok",{}],["Very few, for good reasons","good",{}]]},
+ {id:"s_investors",g:["startup"],q:"Who invested, and what do they say about the founders?",why:"Ask investors their thesis, the biggest risk, and their view of the founders.",src:"fr",
+  o:[["No institutional investors","ok",{network:2}],["Solid investors","ok",{network:3}],["Top investors who back the team","good",{network:5}]]},
+ {id:"s_equity",g:["startup"],q:"Do you know your ownership as a percent of fully diluted shares?",why:"A share count alone tells you nothing. Also ask the last 409A and the liquidation preferences ahead of common.",src:"hol",
+  o:[["They won't say","bad",{}],["Share count only","ok",{}],["Exact percent and last 409A","good",{}]]},
+ {id:"s_window",g:["startup"],q:"How long can you exercise options after you leave?",why:"90 days is typical before Series D. Ask for an extension before signing, while you have leverage.",src:"hol",
+  o:[["90 days","ok",{}],["Extended (years)","good",{}]]},
+ {id:"s_zero",g:["startup"],q:"Would you still take this job if the equity ended up worth $0?",why:"Payouts can take a decade. Carta argues early employees 4 to 10 carry the worst equity risk for the reward.",src:"fr",
+  o:[["No","bad",{}],["Probably","ok",{}],["Yes","good",{}]]},
+ {id:"s_role",g:["startup"],q:"Is your scope written down: what you own and who you report to?",why:"Clarify team size, direct reports and scope before you sign.",src:"fr",
+  o:[["Vague","bad",{scope:3}],["Mostly clear","ok",{}],["Clear and big","good",{scope:5}]]},
+ // corporate
+ {id:"c_org",g:["corp"],q:"Is your team core to revenue or growth?",why:"Core teams get headcount, visibility and protection in reorgs.",src:"pe",
+  o:[["Cost center or winding down","bad",{security:2,trajectory:1}],["Stable","ok",{trajectory:3}],["Core and growing","good",{trajectory:4,security:4}]]},
+ {id:"c_manager",g:["corp"],q:"What do your manager's current or past reports say?",why:"Your manager decides your projects, reviews and promotion case.",src:"np",
+  o:[["Lukewarm","bad",{manager:2,mentor:2}],["Fine","ok",{}],["They rave","good",{manager:5,mentor:5}]]},
+ {id:"c_headcount",g:["corp"],q:"Is the team hiring, flat or shrinking?",why:"Flat or shrinking orgs are usually first in line for cuts.",src:"pe",
+  o:[["Shrinking or recent layoffs","bad",{security:2}],["Flat","ok",{}],["Hiring","good",{security:4}]]},
+ {id:"c_own",g:["corp"],q:"What will you own in your first 6 months?",why:"At big companies impact can feel diffuse; a named project fixes that.",src:"hi",
+  o:[["Nothing specific","bad",{scope:1,proof:1}],["Part of a project","ok",{}],["A named project, end to end","good",{scope:3,proof:3}]]},
+ {id:"c_hours",g:["corp"],q:"What do team members (not the recruiter) say about hours?",why:"Ask the people who would be your peers.",src:"np",
+  o:[["Regular late nights or weekends","bad",{hours:2,stress:2}],["Some crunch","ok",{}],["Sustainable","good",{hours:5}]]},
+ {id:"c_mobility",g:["corp"],q:"Can you move teams internally after a year?",why:"Easy internal transfers are a big-company advantage, where allowed.",src:"pe",
+  o:[["Hard","bad",{optionality:2}],["With effort","ok",{}],["Easy and common","good",{optionality:5}]]},
+ {id:"c_promo",g:["corp"],q:"Is there a clear promotion path and timeline for your level?",why:"Review-driven politics can distort priorities. Ask what a strong promotion case looked like last cycle.",src:"pe",
+  o:[["Unclear","bad",{culture:1}],["Roughly","ok",{}],["Clear, with examples","good",{}]]},
+ // founder
+ {id:"f_runway",g:["founder"],q:"How many months of personal expenses can you cover with no salary?",why:"In the early days founders take home no money.",src:"ycp",
+  o:[["Under 6","bad",{stability:1}],["6–12","ok",{}],["12–24","good",{stability:2}],["24+","good",{stability:2}]]},
+ {id:"f_evidence",g:["founder"],q:"What evidence do you have that people want this?",why:"Apply the same product-market-fit test you'd apply to anyone else's startup.",src:"np",
+  o:[["An idea only","bad",{upside:3}],["Customer conversations","ok",{}],["Pilots or letters of intent","good",{}],["Paying customers","good",{trajectory:4}]]},
+ {id:"f_cofounder",g:["founder"],q:"What is your cofounder situation?",why:"Founders and early employees need different risk profiles; test the partnership before committing.",src:"blank",
+  o:[["Solo","ok",{peers:1}],["New cofounder, untested","ok",{}],["Worked together before","good",{peers:3}]]},
+ {id:"f_decade",g:["founder"],q:"Would you work on this for the next 10 years?",why:"Only start a company if you're willing to spend the next decade on it.",src:"ore",
+  o:[["No","bad",{mission:2}],["Maybe","ok",{}],["Yes","good",{mission:5}]]},
+ {id:"f_kill",g:["founder"],q:"Have you set a date and a metric for when you would stop?",why:"A stop rule caps the downside and makes the bet reversible.",src:null,
+  o:[["No","bad",{}],["Yes","good",{}]]},
+ {id:"f_alt",g:["founder"],q:"Could you join a funded early startup first instead?",why:"If you're unsure you want to found, joining a company that has raised its first round is a middle option.",src:"blank",
+  o:[["No, I'm sure about founding","good",{}],["Maybe","ok",{}],["Yes, and I'm unsure","bad",{}]]},
+ {id:"f_return",g:["founder","indie"],q:"If it doesn't work, how easily could you get a job again?",why:"Wanting to found is increasingly seen as a positive signal by hiring companies.",src:"sif",
+  o:[["Hard (visa, gap or niche)","bad",{security:1}],["Probably fine","ok",{}],["Easily","good",{security:2}]]},
+ // indie
+ {id:"i_pipeline",g:["indie"],q:"How many paying clients or customers do you have lined up?",why:"Pipeline is a freelancer's runway.",src:null,
+  o:[["None","bad",{stability:1,cash:1}],["One","ok",{}],["Three or more","good",{stability:3,cash:3}]]},
+ {id:"i_math",g:["indie"],q:"Does your rate times realistic billable hours cover your minimum?",why:"Assume a large share of your hours goes to sales, admin and gaps.",src:null,
+  o:[["No","bad",{cash:1}],["Barely","ok",{cash:2}],["Yes, with margin","good",{cash:4}]]},
+ {id:"i_benefits",g:["indie"],q:"Do you have a plan for health insurance and retirement?",why:"Benefits are part of pay that disappears when you go solo.",src:"pe",
+  o:[["No","bad",{}],["Yes","good",{stability:2}]]},
+ {id:"i_peers",g:["indie"],q:"Do you have peers or a community to work alongside?",why:"Solo work removes the network that Gil ranks first.",src:"gil",
+  o:[["No","bad",{peers:1,network:1}],["Some","ok",{peers:2}],["Yes","good",{peers:3,network:3}]]},
+ // everyone
+ {id:"u_mission",g:["all"],q:"Do you care about the problem this company or project solves?",why:"Prioritize mission and people; study the founders' talks and interviews.",src:"fr",
+  o:[["Not really","bad",{mission:2}],["Somewhat","ok",{mission:3}],["A lot","good",{mission:5}]]},
+ {id:"u_people",g:["all"],q:"Did the people you met make you want to work with them?",why:"Network means the people you work with and for every day.",src:"gil",
+  o:[["No","bad",{peers:2}],["Mixed","ok",{}],["Yes, strongly","good",{peers:5}]]},
+ {id:"u_why_not",g:["all"],q:"What is the most likely reason this fails, or you fail in it?",why:"Reverse-sell yourself: why shouldn't you join?",src:"np",
+  o:[["I can't say, or the answer worries me","bad",{}],["A known risk I accept","ok",{}],["A risk I can live with and mitigate","good",{}]]},
+];
+function qsFor(type){
+  return QS.filter(q=>{
+    if(q.not&&q.not.includes(type))return false;
+    return q.g.some(x=>x==="all"||x===GROUP[type]||(x.startsWith("goal:")&&S.goals[x.slice(5)]!=null));
+  });
+}
+const qKind=q=>q.g.some(x=>x.startsWith("goal:"))?"goal":q.g.includes("all")?"all":"type";
+
+/* ================= State ================= */
+const KEY="career-path-scorecard-v2";
+const uid=()=>Math.random().toString(36).slice(2,9);
+function selGoals(){
+  return Object.entries(S.goals).map(([id,rank])=>({g:GMAP[id],rank})).filter(x=>x.g)
+    .sort((a,b)=>a.rank-b.rank||GOALS.indexOf(a.g)-GOALS.indexOf(b.g));
+}
+function readiness(g){
+  const vals=g.ready.map(id=>{const q=CQ[id],a=S.me[id]; return a!=null&&q.v?q.v[a]:null}).filter(v=>v!=null);
+  return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
+}
+const level=r=>r==null?0:r<.4?0:r<.75?1:2;
+function deriveWeights(){
+  const w={}; const gs=selGoals();
+  if(!gs.length){FIDS.forEach(f=>w[f]=2)}
+  else{
+    const raw={}; FIDS.forEach(f=>raw[f]=0);
+    gs.forEach(({g,rank})=>{const m=[3,2,1][rank]; const r=readiness(g); const boost=r==null?1:1+0.5*(1-r);
+      Object.entries(g.needs).forEach(([f,n])=>raw[f]+=m*n*boost)});
+    const mx=Math.max(...Object.values(raw));
+    FIDS.forEach(f=>{const x=mx?raw[f]/mx:0; w[f]=x>=.55?3:x>=.25?2:x>0?1:0});
+    ["peers","manager"].forEach(f=>w[f]=Math.max(w[f],2));
+    ["culture","security","stability","hours","cash"].forEach(f=>w[f]=Math.max(w[f],1));
+  }
+  const up=f=>{if(w[f]<3)w[f]++};
+  const m=S.me;
+  if(m.ambig===0){up("mentor");up("culture")}
+  if(m.ambig===2){up("autonomy")}
+  if(m.oblig===0){up("stability");up("security")}
+  if(m.stage===0){up("mentor")}
+  if(m.hours===0)w.hours=4; else if(m.hours===2)w.hours=Math.min(w.hours,1);
+  if(m.visa===0)w.visa=4; else if(!S.goals.immigrate&&!S.goals.location)w.visa=0;
+  if(S.goals.family===0&&m.fa_when===0)w.hours=4;
+  return w;
+}
+function exampleState(){
+  const me={stage:1,now:1,skill:0,brandNow:1,netNow:1,proofNow:1,savings:2,oblig:1,visa:1,hours:1,ambig:1,minCash:120000,
+    f_idea:1,f_sold:0,f_cof:1,f_early:0,w_pay:2,w_nw:1,w_rate:1,le_last:1};
+  S={example:true,tab:"goals",goals:{founder:0,wealth:1,learn:2},gTarget:{founder:2,wealth:1,learn:0},horizon:1,me,w:{},cur:null,opts:[
+    {id:uid(),name:"Example: big tech offer",type:"bigtech",cash:210000,hours:45,gut:3,notes:"Infra team, mid level",
+     ans:{c_org:1,c_manager:3,c_headcount:1,c_own:1,c_hours:2,c_mobility:2,u_mission:1,u_people:2,g_founder:0,g_wealth:1,g_learn:1},man:{}},
+    {id:uid(),name:"Example: Series A startup",type:"early",cash:165000,hours:55,gut:4,notes:"Employee ~25",
+     ans:{s_runway:1,s_growth:3,s_pmf:1,s_open:2,s_founders:2,s_equity:1,s_window:0,s_zero:1,s_role:2,u_mission:2,u_people:2,g_founder:2,g_wealth:1,g_learn:2},man:{}},
+    {id:uid(),name:"Example: my own product",type:"founder",cash:0,hours:60,gut:4,notes:"Dev tools idea",
+     ans:{f_runway:1,f_evidence:1,f_cofounder:0,f_decade:1,f_kill:0,u_mission:2,g_wealth:0,g_learn:2},man:{}},
+  ]};
+  S.w=deriveWeights();
+  return S;
+}
+function blankState(){
+  const w={}; FIDS.forEach(f=>w[f]=2);
+  return {example:false,tab:"goals",goals:{},gTarget:{},horizon:1,me:{minCash:""},w,cur:null,opts:[]};
+}
+let S={goals:{},me:{}};
+try{const raw=localStorage.getItem(KEY); const d=raw?JSON.parse(raw):null; if(d&&d.w&&Array.isArray(d.opts)&&d.goals)S=d; else S=null}catch(e){S=null}
+if(!S)exampleState();
+FIDS.forEach(f=>{if(S.w[f]==null)S.w[f]=2});
+function save(){
+  const el=document.getElementById("saveState");
+  try{localStorage.setItem(KEY,JSON.stringify(S));el.textContent="Saved in this browser"}
+  catch(e){el.textContent="Not saved. Copy your data from Results to keep it"}
+}
+
+/* ================= Scoring ================= */
+const typical=(type,f)=>FAC[f].d[AIDX(type)]??3;
+function implied(o,f){
+  const vals=[];
+  qsFor(o.type).forEach(q=>{const a=o.ans[q.id]; if(a!=null&&q.o[a]&&q.o[a][2][f]!=null)vals.push(q.o[a][2][f])});
+  return vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
+}
+function score(o,f){if(o.man[f]!=null)return o.man[f]; const i=implied(o,f); return i!=null?i:typical(o.type,f)}
+function scoreSrc(o,f){if(o.man[f]!=null)return "you"; return implied(o,f)!=null?"ans":"typ"}
+function fitOf(get,w=S.w){
+  let num=0,den=0; FIDS.forEach(f=>{const x=W_VAL[w[f]]; num+=x*get(f); den+=x*5});
+  return den?Math.round(100*num/den):0;
+}
+const fitOpt=o=>fitOf(f=>score(o,f));
+function goalFit(get,g){let n=0,d=0; Object.entries(g.needs).forEach(([f,k])=>{n+=k*get(f);d+=k*5}); return Math.round(100*n/d)}
+function risk(){
+  const m=S.me; if(m.savings==null||m.oblig==null)return null;
+  const pts=m.savings+m.oblig-(m.visa===0?1:0);
+  return pts<=1?"Low":pts<=3?"Medium":"High";
+}
+const RISK_TXT={
+  Low:"Favor steady pay. An early startup works only if its base salary covers your minimum. Founding now would put your finances at real risk.",
+  Medium:"A funded startup with 18+ months of runway is reasonable. Founding works if you keep 12+ months of expenses in reserve.",
+  High:"You can absorb an early-stage or founder bet. Choose on learning, people and upside rather than safety.",
+};
+const HOURS_CAP=[45,55,null];
+function review(o){
+  const qs=qsFor(o.type), good=[], bad=[], unk=[];
+  qs.forEach(q=>{const a=o.ans[q.id]; if(a==null||a>=q.o.length)unk.push(q); else {const t=q.o[a][1]; if(t==="good")good.push(q); else if(t==="bad")bad.push({q,a:q.o[a][0]})}});
+  const hard=[], warn=[], m=S.me;
+  FIDS.forEach(f=>{if(S.w[f]===4&&score(o,f)<=2)hard.push(`Must-have "${FAC[f].label}" scores ${score(o,f)}/5`)});
+  if(m.minCash&&o.cash!==""&&o.cash!=null&&+o.cash<+m.minCash)hard.push(`Pays ${money(o.cash)}, below your ${money(m.minCash)} minimum`);
+  const cap=m.hours!=null?HOURS_CAP[m.hours]:null;
+  if(cap&&o.hours&&+o.hours>cap)hard.push(`About ${o.hours} h/week, above the ${cap} you can sustain`);
+  if(m.visa===0&&score(o,"visa")<=2)hard.push(`You need a visa and support here scores ${score(o,"visa")}/5`);
+  const r=risk();
+  if(r==="Low"&&o.type==="founder")hard.push("Your risk capacity is low for a founder bet");
+  if(r==="Low"&&o.type==="early")warn.push("Your risk capacity is low for an early startup; make sure base pay covers your minimum");
+  if(r==="Medium"&&o.type==="founder"&&m.savings!=null&&m.savings<3)warn.push("Founding usually needs 12+ months of expenses saved");
+  if(S.goals.immigrate===0&&(o.type==="founder"||o.type==="indie"))warn.push("Founding or freelancing can put immigration status at risk");
+  bad.forEach(b=>warn.push(`${b.q.q.replace(/\?$/,"")}: ${b.a}`));
+  const done=qs.length-unk.length;
+  return {qs,good,bad,unk,hard,warn,done,pct:qs.length?Math.round(100*done/qs.length):0};
+}
+
+/* ================= Helpers ================= */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>{n=+n; if(!isFinite(n))return "–"; return n>=1000?"$"+Math.round(n/1000)+"k":"$"+n};
+const srcLink=k=>k&&SRC[k]?`<a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].n)}</a>`:"";
+const optById=id=>S.opts.find(o=>o.id===id);
+const ansText=id=>{const q=CQ[id],a=S.me[id]; return a!=null&&q?q.opts[a]:null};
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2400)}
+const bars=(rows,topIdx=0)=>`<div class="barlist">${rows.map((r,i)=>`<div class="bl-row${i===topIdx?" top":""}"><span class="nm">${esc(r.name)}${r.tag||""}</span><span class="val">${r.v}%</span><div class="bar"><i style="width:${r.v}%"></i></div></div>`).join("")}</div>`;
+const heatCls=v=>"h"+Math.max(1,Math.min(5,Math.ceil(v/20)));
+const statusPill=v=>v==null?'<span class="pill none">Unanswered</span>':v>=.67?'<span class="pill good">Have</span>':v>.34?'<span class="pill warn">Partly</span>':'<span class="pill bad">Missing</span>';
+const nextBtn=(tab,label)=>`<div class="nextbar"><button type="button" class="btn primary" data-act="tab" data-v="${tab}" data-k="next-${tab}">${label}</button></div>`;
+function visibleCurQs(){
+  const gen=CUR_QS.filter(q=>!q.goals);
+  const seen=new Set(); const tail=[];
+  selGoals().forEach(({g})=>CUR_QS.filter(q=>q.goals&&q.goals.includes(g.id)&&!seen.has(q.id)).forEach(q=>{seen.add(q.id);tail.push({q,g})}));
+  return {gen,tail};
+}
+
+/* ================= Tabs ================= */
+const TABS=[
+  {id:"goals",n:1,name:"Goals",ph:"You"},
+  {id:"now",n:2,name:"Where you are"},
+  {id:"path",n:3,name:"Your path"},
+  {id:"prio",n:4,name:"Priorities",ph:"Your options"},
+  {id:"opts",n:5,name:"Options"},
+  {id:"assess",n:6,name:"Assess"},
+  {id:"results",n:7,name:"Results"},
+];
+function renderSteps(){
+  const {gen,tail}=visibleCurQs(); const all=[...gen,...tail.map(x=>x.q)];
+  const cnt={goals:Object.keys(S.goals).length||"",now:all.filter(q=>S.me[q.id]!=null).length+"/"+all.length,path:"",prio:Object.values(S.w).filter(v=>v===4).length+" must",opts:S.opts.length||"",assess:"",results:""};
+  document.getElementById("steps").innerHTML=TABS.map(t=>`${t.ph?`<span class="phase">${t.ph}</span>`:""}<button type="button" role="tab" data-act="tab" data-v="${t.id}" data-k="tab-${t.id}" aria-selected="${S.tab===t.id}"><span class="n">${t.n}</span>${t.name}${cnt[t.id]!==""?` <span class="count">${cnt[t.id]}</span>`:""}</button>`).join("");
+}
+function render(){
+  const k=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:null;
+  renderSteps();
+  const views={goals:viewGoals,now:viewNow,path:viewPath,prio:viewPrio,opts:viewOpts,assess:viewAssess,results:viewResults};
+  if(!views[S.tab])S.tab="goals";
+  document.getElementById("main").innerHTML=(S.example?`<div class="banner"><span>You're looking at <b>example answers</b> for a made-up person. Change anything, or start from scratch.</span><span class="actions"><button type="button" class="btn small" data-act="keep" data-k="keep">Keep and edit</button><button type="button" class="btn small" data-act="blank" data-k="blank">Start blank</button></span></div>`:"")+views[S.tab]();
+  if(k){const el=document.querySelector(`[data-k="${CSS.escape(k)}"]`); if(el)el.focus({preventScroll:true})}
+}
+
+/* ================= 1. Goals ================= */
+function viewGoals(){
+  const gs=selGoals(), tops=gs.filter(x=>x.rank===0).length;
+  const cards=GOALS.map(g=>{
+    const on=S.goals[g.id]!=null;
+    return `<div class="card${on?" sel":""}"><div class="card-head"><div><h3>${g.name}</h3><p class="small muted">${g.hint}</p></div>
+      <button type="button" class="btn small${on?" primary":""}" data-act="goal" data-g="${g.id}" data-k="goal-${g.id}" aria-pressed="${on}">${on?"Chosen":"Choose"}</button></div>
+      ${on?`<div class="field"><span class="flabel">How important?</span><div class="seg g" role="group" aria-label="Importance of ${esc(g.name)}">${RANK_LBL.map((l,i)=>`<button type="button" data-act="grank" data-g="${g.id}" data-v="${i}" data-k="gr-${g.id}-${i}" aria-pressed="${S.goals[g.id]===i}">${l}</button>`).join("")}</div></div>
+      <div class="field"><span class="flabel">What does it look like for you?</span><div class="chips">${g.targets.map((t,i)=>`<button type="button" class="chip" data-act="gtarget" data-g="${g.id}" data-v="${i}" data-k="gt-${g.id}-${i}" aria-pressed="${S.gTarget[g.id]===i}">${t}</button>`).join("")}</div></div>`:""}
+    </div>`;
+  }).join("");
+  return `<div class="split"><div>
+    <div class="intro"><h2>What do you want your life to look like?</h2><p class="muted">Start from the life you want, not the job. Choose the goals that matter over the next 5–10 years and mark one as Top. Everything after this is tailored to them: the questions about where you are now, the gaps, the priorities, and the questions you'll ask each company.</p></div>
+    <div class="cards">${cards}</div>
+    <div class="panel" style="margin-top:18px"><div class="qt" style="font-weight:600">When do you want to reach your top goal?</div><div class="chips">${HORIZON.map((h,i)=>`<button type="button" class="chip" data-act="horizon" data-v="${i}" data-k="hz-${i}" aria-pressed="${S.horizon===i}">${h}</button>`).join("")}</div></div>
+    ${nextBtn("now","Next: where you are now")}
+  </div><aside>
+    <div class="panel"><div class="eyebrow">Your goals</div>${gs.length?`<ul class="checklist">${gs.map(({g,rank})=>`<li><span><b>${g.name}</b>${S.gTarget[g.id]!=null?`<br><span class="small muted">${g.targets[S.gTarget[g.id]]}</span>`:""}</span><span class="pill ${rank===0?"info":"none"}">${RANK_LBL[rank]}</span></li>`).join("")}</ul>`:`<p class="small muted">None chosen yet. Pick 2 to 4.</p>`}
+      ${tops>1?`<p class="small flag-warn">${tops} goals marked Top. When two Top goals conflict, the tool can't break the tie for you. Pick the one you'd keep if you could only have one.</p>`:""}
+      ${gs.length>5?`<p class="small flag-warn">${gs.length} goals is a lot. Each extra goal dilutes the others.</p>`:""}
+    </div>
+    <div class="panel"><p class="small muted">Why goals first: most guides agree there is no universally right path. Elad Gil writes that the only good generic advice is that there's no good generic advice. Big tech vs startup only makes sense against what you are trying to become (${srcLink("hi")}).</p></div>
+  </aside></div>`;
+}
+
+/* ================= 2. Where you are ================= */
+const qBlock=(q)=>`<div class="q"><div class="qt">${q.q}</div><div class="chips">${q.opts.map((t,i)=>`<button type="button" class="chip" data-act="me" data-q="${q.id}" data-v="${i}" data-k="me-${q.id}-${i}" aria-pressed="${S.me[q.id]===i}">${t}</button>`).join("")}</div></div>`;
+function viewNow(){
+  const {gen,tail}=visibleCurQs(), r=risk();
+  const byGoal={}; tail.forEach(({q,g})=>{(byGoal[g.id]=byGoal[g.id]||[]).push(q)});
+  const gs=selGoals();
+  return `<div class="split"><div>
+    <div class="intro"><h2>Where you are now</h2><p class="muted">An honest inventory of what you already have. The general questions come first, then questions specific to each goal you picked. These set your hard limits and measure how far each goal is.</p></div>
+    <div class="stack">
+    ${SECS.map(([id,name])=>`<div class="panel"><h3>${name}</h3><div>${gen.filter(q=>q.sec===id).map(qBlock).join("")}
+      ${id==="money"?`<div class="q"><div class="qt"><label for="minCash">Lowest yearly cash pay you would accept</label></div><div class="field" style="max-width:220px"><input id="minCash" type="number" inputmode="numeric" min="0" step="5000" placeholder="e.g. 120000" value="${esc(S.me.minCash)}" data-me-num="minCash" data-k="minCash"></div><div class="why">Any option paying less gets flagged in Results.</div></div>`:""}</div></div>`).join("")}
+    ${Object.keys(byGoal).map(gid=>`<div class="panel"><div class="secttl"><span class="eyebrow">For your goal</span><h3>${GMAP[gid].name}</h3></div><div>${byGoal[gid].map(qBlock).join("")}</div></div>`).join("")}
+    ${!gs.length?`<div class="empty">Choose goals in step 1 to get questions specific to them.</div>`:""}
+    </div>
+    ${nextBtn("path","Next: see your path")}
+  </div><aside>
+    <div class="panel"><div class="eyebrow">Your risk capacity</div>
+      ${r?`<div><span class="pill ${r==="Low"?"bad":r==="Medium"?"warn":"good"}">${r}</span></div><p class="small">${RISK_TXT[r]}</p><p class="small muted">From savings, obligations and visa needs. Early career with few obligations makes startup risk easier to absorb; a mortgage or children changes the math (${srcLink("hi")}).</p>`:`<p class="small muted">Answer the savings and obligations questions to see this.</p>`}
+    </div>
+    ${gs.length?`<div class="panel"><div class="eyebrow">How close you are to each goal</div>${bars(gs.map(({g})=>{const v=readiness(g);return {name:g.name,v:v==null?0:Math.round(v*100),tag:v==null?' <span class="pill none">unanswered</span>':""}}),-1)}</div>`:""}
+  </aside></div>`;
+}
+
+/* ================= 3. Your path ================= */
+function viewPath(){
+  const gs=selGoals();
+  if(!gs.length)return `<div class="empty">Choose at least one goal in step 1 to see your path.</div>`;
+  const top=gs[0].g, r=readiness(top), lvl=level(r), hz=HZ_STAGES[S.horizon??1], dw=deriveWeights();
+  const arch=ARCH.map((a,i)=>({name:a.name,id:a.id,v:fitOf(f=>FAC[f].d[i],dw)})).sort((a,b)=>b.v-a.v);
+  const me=S.me, rk=risk();
+  const who=[ansText("stage"),ansText("now")&&("now: "+ansText("now").toLowerCase()),ansText("skill")&&("core skill: "+ansText("skill").toLowerCase())].filter(Boolean).join(" · ");
+  // which goals each path serves best
+  const goalArch=gs.map(({g})=>{const best=ARCH.map((a,i)=>({a,v:goalFit(f=>FAC[f].d[i],g)})).sort((x,y)=>y.v-x.v)[0]; return {g,best}});
+  const tension=[];
+  if(S.goals.founder!=null&&S.goals.family!=null)tension.push("Starting a company and putting family first pull against each other on hours and income stability. Decide which wins in the next 3 years.");
+  if(S.goals.founder!=null&&S.goals.immigrate!=null&&me.visa===0)tension.push("Founding while you need visa sponsorship is hard. Secure status first, or plan a visa route that works for founders.");
+  if(S.goals.wealth!=null&&S.goals.impact!=null)tension.push("Mission-driven work often pays less. Decide how much pay you'd trade for it.");
+  if(S.goals.health!=null&&(S.goals.founder!=null||S.goals.leader!=null))tension.push("Founding and fast leadership tracks are usually high-stress. Plan the pace on purpose.");
+  if(rk==="Low"&&S.goals.founder!=null)tension.push("Your risk capacity is low for founding right now. Build savings first; that's step one of your roadmap.");
+  if(S.goals.expert!=null&&S.goals.leader!=null)tension.push("Expert and manager tracks split at some point. You can delay the choice, but not forever.");
+  const cards=gs.map(({g,rank})=>{
+    const rv=readiness(g), l=level(rv), needs=Object.entries(g.needs).sort((a,b)=>b[1]-a[1]).map(([f])=>FAC[f].label);
+    return `<div class="card"><div class="card-head"><div><div class="eyebrow">${RANK_LBL[rank]} goal${S.gTarget[g.id]!=null?" · "+esc(g.targets[S.gTarget[g.id]]):""}</div><h3>${g.name}</h3></div><span class="mono" style="font-size:1.25rem;font-weight:600">${rv==null?"–":Math.round(rv*100)+"%"}</span></div>
+      <div class="bar" style="grid-column:auto"><i style="width:${rv==null?0:Math.round(rv*100)}%"></i></div>
+      <div><p class="small" style="font-weight:600;margin-bottom:6px">What you have now</p><ul class="checklist">${g.ready.map(id=>{const q=CQ[id],a=me[id],v=a!=null&&q.v?q.v[a]:null; return `<li><span>${esc(q.q.replace(/\?$/,""))}${a!=null?`<br><span class="small muted">${esc(q.opts[a])}</span>`:""}</span>${statusPill(v)}</li>`}).join("")}</ul></div>
+      <div><p class="small" style="font-weight:600;margin-bottom:4px">How to get there</p><p class="small">${esc(g.path[l])}${g.src?` <span class="muted">(${srcLink(g.src)})</span>`:""}</p></div>
+      <div><p class="small" style="font-weight:600;margin-bottom:6px">Your next role should give you</p><div class="chips">${needs.map(n=>`<span class="tag you">${n}</span>`).join("")}</div></div>
+    </div>`;
+  }).join("");
+  return `<div class="intro"><h2>Your path</h2><p class="muted">${who?esc(who)+". ":""}This compares where you are with where you want to be, then works backward to what your next move needs to give you.</p></div>
+  <div class="split"><div>
+    <div class="panel"><div><div class="eyebrow">Roadmap to your top goal · ${HORIZON[S.horizon??1]}</div><h3>${top.name}${S.gTarget[top.id]!=null?": "+esc(top.targets[S.gTarget[top.id]]):""}</h3></div>
+      <p class="small">${r==null?"Answer the questions for this goal in step 2 to tailor this.":`You're about <b>${Math.round(r*100)}%</b> of the way there on what this goal needs. ${esc(top.path[lvl])}`}</p>
+      <ol class="road">${top.road.map((s,i)=>`<li><span class="eyebrow">${hz[i]}</span><b>${esc(s)}</b></li>`).join("")}</ol>
+    </div>
+    ${tension.length?`<div class="panel" style="margin-top:14px"><div class="eyebrow">Where your goals pull against each other</div><ul class="clean">${tension.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
+    <h3 style="margin:24px 0 10px">Every goal: gap and next step</h3>
+    <div class="cards">${cards}</div>
+    <div class="panel" style="margin-top:18px"><div><h3>Turn this into priorities</h3><p class="small muted">Your goals decide which factors matter, and bigger gaps count more. Your answers about hours, visa and obligations add hard limits. You can change everything in the next step.</p></div><div class="actions"><button type="button" class="btn primary" data-act="derive" data-k="derive">Set my priorities from this</button></div></div>
+  </div><aside>
+    <div class="panel"><div><div class="eyebrow">Best next move, by path type</div><p class="small muted">How well each type of path typically serves your goals and gaps. Real offers vary; score them in steps 5 and 6.</p></div>${bars(arch)}</div>
+    <div class="panel"><div class="eyebrow">Best path for each goal</div><ul class="checklist">${goalArch.map(({g,best})=>`<li><span>${g.name}</span><span class="tag">${best.a.name}</span></li>`).join("")}</ul></div>
+  </aside></div>`;
+}
+
+/* ================= 4. Priorities ================= */
+function viewPrio(){
+  const musts=FIDS.filter(f=>S.w[f]===4);
+  const archRows=ARCH.map((a,i)=>({name:a.name,v:fitOf(f=>FAC[f].d[i])})).sort((a,b)=>b.v-a.v);
+  const from={}; selGoals().forEach(({g})=>Object.keys(g.needs).forEach(f=>(from[f]=from[f]||[]).push(g.name)));
+  return `<div class="split"><div>
+    <div class="intro"><h2>What matters in your next role</h2><p class="muted">Rate each factor. <b>Must</b> flags any option that scores 2 or less on it as a dealbreaker. If everything is High, nothing is: aim for at most 3 musts and 6 highs. Factors linked to your goals are labeled.</p></div>
+    ${CATS.map(c=>`<section class="group"><h3>${c.name}</h3>${c.items.map(f=>`<div class="row"><div class="txt"><div class="label">${f.label}</div><div class="hint">${esc(f.hint)}${from[f.id]?`<br><span class="tag you">For: ${esc(from[f.id].join(", "))}</span>`:""}</div></div><div class="seg w" role="group" aria-label="How much ${esc(f.label)} matters">${W_LBL.map((l,v)=>`<button type="button" data-act="w" data-f="${f.id}" data-v="${v}" data-k="w-${f.id}-${v}" aria-pressed="${S.w[f.id]===v}">${l}</button>`).join("")}</div></div>`).join("")}</section>`).join("")}
+    ${nextBtn("opts","Next: add your options")}
+    </div><aside>
+      <div class="panel"><div class="eyebrow">Your dealbreakers</div>${musts.length?`<div class="chips">${musts.map(f=>`<span class="tag must">${FAC[f].label}</span>`).join("")}</div>`:`<p class="small muted">None yet. Mark a factor <b>Must</b> if you'd walk away without it.</p>`}
+      ${musts.length>3?`<p class="small flag-warn">${musts.length} musts is a lot. Few options will pass all of them.</p>`:""}</div>
+      <div class="panel"><div><div class="eyebrow">Paths that fit these priorities</div><p class="small muted">Typical scores per path type, weighted by the priorities on this page.</p></div>${bars(archRows)}</div>
+      <div class="panel"><p class="small muted">Elad Gil's ranking for career moves: network, then market and growth rate, then optionality, then brand. He says role and pay matter less than people think (${srcLink("gil")}).</p><button type="button" class="btn small" data-act="derive" data-k="derive2">Reset from my goals and answers</button></div>
+    </aside></div>`;
+}
+
+/* ================= 5. Options ================= */
+let delArm=null, blankArm=false;
+function viewOpts(){
+  const m=S.me, cap=m.hours!=null?HOURS_CAP[m.hours]:null, r=risk();
+  const limits=[m.minCash?`Pay at least ${money(m.minCash)}`:null,cap?`About ${cap} h/week or less`:null,m.visa===0?"Visa sponsorship":null,r?`Risk capacity: ${r}`:null].filter(Boolean);
+  return `<div class="intro"><h2>Your options</h2><p class="muted">Add every company, offer or path you're weighing, including staying where you are. Each one starts from typical scores for its type; step 6 replaces those with what you learn.</p></div>
+  <div class="res-grid" style="margin-bottom:18px">
+    <div class="panel"><div class="eyebrow">Hard limits from step 2</div>${limits.length?`<div class="chips">${limits.map(l=>`<span class="tag">${esc(l)}</span>`).join("")}</div>`:`<p class="small muted">None set. Add them in Where you are.</p>`}</div>
+    <div class="panel"><div class="eyebrow">Add an option</div><div class="chips">${ARCH.map(a=>`<button type="button" class="chip" data-act="add" data-v="${a.id}" data-k="add-${a.id}" title="${esc(a.sub)}">+ ${a.name}</button>`).join("")}</div></div>
+  </div>
+  ${S.opts.length?`<div class="cards">${S.opts.map(optCard).join("")}</div>`:`<div class="empty">No options yet. Add the first one above: an offer you hold, a company you're interviewing with, your current job, or "start my own thing".</div>`}
+  ${S.opts.length?nextBtn("assess","Next: assess each option"):""}`;
+}
+function optCard(o){
+  return `<div class="card">
+    <div class="field"><label for="n-${o.id}">Name</label><input id="n-${o.id}" value="${esc(o.name)}" data-o="${o.id}" data-f="name" data-k="n-${o.id}"></div>
+    <div class="field"><label for="t-${o.id}">Type</label><select id="t-${o.id}" data-o="${o.id}" data-f="type" data-k="t-${o.id}">${ARCH.map(a=>`<option value="${a.id}"${a.id===o.type?" selected":""}>${a.name}: ${a.sub}</option>`).join("")}</select></div>
+    <div class="two"><div class="field"><label for="c-${o.id}">Yearly cash pay ($)</label><input id="c-${o.id}" type="number" inputmode="numeric" min="0" step="5000" value="${esc(o.cash)}" data-o="${o.id}" data-f="cash" data-k="c-${o.id}"></div>
+    <div class="field"><label for="h-${o.id}">Hours per week</label><input id="h-${o.id}" type="number" inputmode="numeric" min="0" max="100" value="${esc(o.hours)}" data-o="${o.id}" data-f="hours" data-k="h-${o.id}"></div></div>
+    <div class="field"><span class="flabel">How excited are you, honestly?</span><div class="seg g" role="group" aria-label="Excitement for ${esc(o.name)}">${[1,2,3,4,5].map(v=>`<button type="button" data-act="gut" data-o="${o.id}" data-v="${v}" data-k="g-${o.id}-${v}" aria-pressed="${o.gut===v}">${v}</button>`).join("")}</div></div>
+    <div class="field"><label for="x-${o.id}">Notes</label><textarea id="x-${o.id}" data-o="${o.id}" data-f="notes" data-k="x-${o.id}">${esc(o.notes)}</textarea></div>
+    <div class="actions"><button type="button" class="btn primary small" data-act="goassess" data-o="${o.id}" data-k="ga-${o.id}">Assess</button><button type="button" class="btn small danger" data-act="del" data-o="${o.id}" data-k="d-${o.id}">${delArm===o.id?"Click again to remove":"Remove"}</button></div>
+  </div>`;
+}
+
+/* ================= 6. Assess ================= */
+let showSkipped=false;
+function viewAssess(){
+  if(!S.opts.length)return `<div class="empty">Add an option in step 5 first.</div>`;
+  if(!optById(S.cur))S.cur=S.opts[0].id;
+  const o=optById(S.cur), rv=review(o);
+  const pick=`<div class="optpick">${S.opts.map(x=>`<button type="button" class="chip" data-act="cur" data-o="${x.id}" data-k="cur-${x.id}" aria-pressed="${x.id===o.id}">${esc(x.name)}</button>`).join("")}</div>`;
+  const qHtml=q=>{const a=o.ans[q.id], opts=[...q.o,["Don't know yet","unk",{}]];
+    return `<div class="q"><div class="qt">${esc(q.q)}</div><div class="chips">${opts.map((x,i)=>`<button type="button" class="chip t-${x[1]}" data-act="ans" data-o="${o.id}" data-q="${q.id}" data-v="${i}" data-k="a-${q.id}-${i}" aria-pressed="${a===i}">${esc(x[0])}</button>`).join("")}</div><div class="why">${esc(q.why)} ${srcLink(q.src)}</div></div>`};
+  const sec=(kind,title,sub)=>{const list=rv.qs.filter(q=>qKind(q)===kind); return list.length?`<div class="panel"><div><h3>${title}</h3><p class="small muted">${sub}</p></div><div>${list.map(qHtml).join("")}</div></div>`:""};
+  const facs=CATS.map(c=>{
+    const items=c.items.filter(f=>showSkipped||S.w[f.id]>0); if(!items.length)return "";
+    return `<section class="group"><h3>${c.name}</h3>${items.map(f=>{const s=score(o,f.id),src=scoreSrc(o,f.id),t=typical(o.type,f.id);
+      return `<div class="row"><div class="txt"><div class="label">${f.label} ${S.w[f.id]===4?'<span class="tag must">Must</span>':""}</div><div class="hint">${src==="you"?'<span class="tag you">Set by you</span>':src==="ans"?'<span class="tag ans">From your answers</span>':'<span class="tag">Typical for this type</span>'}</div></div><div class="seg s" role="group" aria-label="${esc(f.label)} score">${[1,2,3,4,5].map(v=>`<button type="button" class="${v===t?"typ":""}" data-act="sc" data-o="${o.id}" data-f="${f.id}" data-v="${v}" data-k="s-${f.id}-${v}" aria-pressed="${s===v}">${v}</button>`).join("")}</div></div>`}).join("")}</section>`;
+  }).join("");
+  const gs=selGoals();
+  return `${pick}
+  <div class="assess-head"><div><div class="eyebrow">${archName(o.type)}</div><h2>${esc(o.name)}</h2></div>
+    <div class="kpis"><div class="kpi"><b>${fitOpt(o)}%</b><span>Fit</span></div>${gs.length?`<div class="kpi"><b>${goalFit(f=>score(o,f),gs[0].g)}%</b><span>Top goal</span></div>`:""}<div class="kpi"><b>${rv.done}/${rv.qs.length}</b><span>Answered</span></div><div class="kpi"><b class="${rv.hard.length+rv.bad.length?"flag-bad":""}">${rv.hard.length+rv.bad.length}</b><span>Red flags</span></div></div></div>
+  <div class="split"><div class="stack">
+    ${sec("goal","Questions for your goals","Asked because of the goals you chose in step 1.")}
+    ${sec("type",`Questions for ${archName(o.type).toLowerCase()} options`,"From startup and career guides. Each answer updates the scores. \"Don't know yet\" marks a question to ask before you decide.")}
+    ${sec("all","Questions for every option","")}
+  </div><aside>
+    <div class="panel"><div><h3>Scores</h3><p class="small muted">1 to 5. The dot marks the typical score for this type. Click to override.</p></div>
+    <div class="actions"><button type="button" class="btn small" data-act="skipped" data-k="skipped">${showSkipped?"Hide":"Show"} skipped factors</button>${Object.keys(o.man).length?`<button type="button" class="btn small" data-act="resetman" data-o="${o.id}" data-k="resetman">Clear my overrides</button>`:""}</div>
+    <div>${facs}</div></div>
+  </aside></div>`;
+}
+
+/* ================= 7. Results ================= */
+function viewResults(){
+  if(!S.opts.length)return `<div class="empty">Add options in step 5 and assess them in step 6 to see results.</div>`;
+  const gs=selGoals();
+  const rows=S.opts.map(o=>({o,fit:fitOpt(o),rv:review(o)})).sort((a,b)=>b.fit-a.fit);
+  const clean=rows.filter(r=>!r.rv.hard.length);
+  const lead=clean[0]||rows[0], next=rows.find(r=>r!==lead), margin=next?lead.fit-next.fit:null;
+  let msg=`<b>${esc(lead.o.name)}</b> has the best fit at <b>${lead.fit}%</b>`;
+  if(rows[0]!==lead)msg+=`. <b>${esc(rows[0].o.name)}</b> scores higher (${rows[0].fit}%) but breaks a hard limit: ${esc(rows[0].rv.hard[0])}`;
+  if(!clean.length)msg=`Every option breaks at least one hard limit. <b>${esc(lead.o.name)}</b> scores highest at <b>${lead.fit}%</b>, but revisit your musts and limits before deciding`;
+  msg+=".";
+  let close="";
+  if(next){
+    if(Math.abs(margin)<4)close=`It's within ${Math.abs(margin)} points of ${esc(next.o.name)}. At this precision that's a tie; use the gut check and tie-breakers.`;
+    else if(margin<10)close=`It leads ${esc(next.o.name)} by ${margin} points: clear, not decisive.`;
+    else close=`It leads ${esc(next.o.name)} by ${margin} points.`;
+  }
+  let goalLine="";
+  if(gs.length){const tg=gs[0].g; const best=S.opts.map(o=>({o,v:goalFit(f=>score(o,f),tg)})).sort((a,b)=>b.v-a.v)[0];
+    goalLine=best.o.id===lead.o.id?`It's also the best option for your top goal, <b>${tg.name.toLowerCase()}</b> (${best.v}%).`:`For your top goal alone (<b>${tg.name.toLowerCase()}</b>), <b>${esc(best.o.name)}</b> does better (${best.v}%). Check whether your priorities reflect how much that goal matters.`}
+  const conf=lead.rv.pct<50?`<span class="pill warn">Low confidence: ${lead.rv.unk.length} questions unanswered</span>`:lead.rv.pct<85?`<span class="pill info">Medium confidence: ${lead.rv.unk.length} unanswered</span>`:`<span class="pill good">Well researched</span>`;
+
+  let h2h="";
+  if(next){
+    const d=FIDS.filter(f=>S.w[f]>0).map(f=>({f,v:W_VAL[S.w[f]]*(score(lead.o,f)-score(next.o,f)),a:score(lead.o,f),b:score(next.o,f)}));
+    const pro=d.filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,4), con=d.filter(x=>x.v<0).sort((a,b)=>a.v-b.v).slice(0,4);
+    const li=x=>`<li>${FAC[x.f].label} <span class="mono muted">${x.a} vs ${x.b}</span></li>`;
+    h2h=`<div class="panel"><div><div class="eyebrow">Head to head</div><h3>${esc(lead.o.name)} vs ${esc(next.o.name)}</h3></div>
+      <div><p class="small flag-good"><b>Where ${esc(lead.o.name)} wins</b></p>${pro.length?`<ul class="clean">${pro.map(li).join("")}</ul>`:`<p class="small muted">Nowhere you weighted.</p>`}</div>
+      <div><p class="small flag-bad"><b>Where ${esc(next.o.name)} wins</b></p>${con.length?`<ul class="clean">${con.map(li).join("")}</ul>`:`<p class="small muted">Nowhere you weighted.</p>`}</div></div>`;
+  }
+  const guts=S.opts.filter(o=>o.gut);
+  let gut=`<p class="small muted">Rate how excited you are about each option in step 5 to compare your gut with the scores.</p>`;
+  if(guts.length){
+    const mx=Math.max(...guts.map(o=>o.gut)), tops=guts.filter(o=>o.gut===mx);
+    if(tops.some(o=>o.id===lead.o.id))gut=`<p class="small"><span class="pill good">Agrees</span> Your gut and the scores both favor <b>${esc(lead.o.name)}</b>${tops.length>1?" (tied on excitement with "+tops.filter(o=>o.id!==lead.o.id).map(o=>esc(o.name)).join(", ")+")":""}.</p>`;
+    else gut=`<p class="small"><span class="pill warn">Disagrees</span> You're most excited about <b>${tops.map(o=>esc(o.name)).join(", ")}</b>, but the scores favor <b>${esc(lead.o.name)}</b>. Either a priority is set wrong, or something you care about isn't on the list. Look at what ${esc(tops[0].name)} has that you haven't scored.</p>`;
+  }
+  const goalTable=gs.length?`<div class="tablewrap"><table class="heat"><thead><tr><th>Goal</th><th>Importance</th>${rows.map(r=>`<th class="c">${esc(r.o.name)}</th>`).join("")}</tr></thead><tbody>${gs.map(({g,rank})=>`<tr><td>${g.name}</td><td><span class="small muted">${RANK_LBL[rank]}</span></td>${rows.map(r=>{const v=goalFit(f=>score(r.o,f),g);return `<td class="c ${heatCls(v)}">${v}%</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`:"";
+  const fs=FIDS.filter(f=>S.w[f]>0).sort((a,b)=>S.w[b]-S.w[a]);
+  const heat=`<div class="tablewrap"><table class="heat"><thead><tr><th>Factor</th><th>Weight</th>${rows.map(r=>`<th class="c">${esc(r.o.name)}</th>`).join("")}</tr></thead><tbody>
+    ${fs.map(f=>`<tr><td>${FAC[f].label}</td><td>${S.w[f]===4?'<span class="tag must">Must</span>':`<span class="muted small">${W_LBL[S.w[f]]}</span>`}</td>${rows.map(r=>{const s=score(r.o,f);return `<td class="c h${s}">${s}</td>`}).join("")}</tr>`).join("")}
+    </tbody><tfoot><tr><td>Weighted fit</td><td></td>${rows.map(r=>`<td class="c">${r.fit}%</td>`).join("")}</tr></tfoot></table></div>`;
+  const cards=rows.map((r,i)=>{
+    const o=r.o, ws=FIDS.filter(f=>S.w[f]>0);
+    const strengths=ws.filter(f=>score(o,f)>=4).sort((a,b)=>W_VAL[S.w[b]]*score(o,b)-W_VAL[S.w[a]]*score(o,a)).slice(0,3);
+    const gaps=ws.filter(f=>S.w[f]>=2&&score(o,f)<=2).sort((a,b)=>W_VAL[S.w[b]]*(3-score(o,b))-W_VAL[S.w[a]]*(3-score(o,a))).slice(0,3);
+    const status=r.rv.hard.length?`<span class="pill bad">Breaks a hard limit</span>`:r.rv.bad.length?`<span class="pill warn">${r.rv.bad.length} red flag${r.rv.bad.length>1?"s":""}</span>`:`<span class="pill good">No red flags</span>`;
+    return `<div class="card"><div class="card-head"><div><div class="eyebrow">#${i+1} · ${archName(o.type)}</div><h3>${esc(o.name)}</h3></div><span class="mono" style="font-size:1.3rem;font-weight:600">${r.fit}%</span></div>
+      <div class="chips">${status}<span class="pill info">${r.rv.done}/${r.rv.qs.length} answered</span></div>
+      ${r.rv.hard.length?`<div><p class="small flag-bad"><b>Hard limits broken</b></p><ul class="clean">${r.rv.hard.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></div>`:""}
+      ${r.rv.warn.length?`<div><p class="small flag-warn"><b>Red flags</b></p><ul class="clean">${r.rv.warn.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></div>`:""}
+      ${strengths.length?`<div><p class="small flag-good"><b>Strengths on what you care about</b></p><ul class="clean">${strengths.map(f=>`<li>${FAC[f].label} <span class="mono muted">${score(o,f)}/5</span></li>`).join("")}</ul></div>`:""}
+      ${gaps.length?`<div><p class="small"><b>Gaps</b></p><ul class="clean">${gaps.map(f=>`<li>${FAC[f].label} <span class="mono muted">${score(o,f)}/5</span></li>`).join("")}</ul></div>`:""}
+      ${r.rv.unk.length?`<div><p class="small muted"><b>Still to ask (${r.rv.unk.length})</b></p><ul class="clean">${r.rv.unk.slice(0,5).map(q=>`<li class="muted">${esc(q.q)}</li>`).join("")}${r.rv.unk.length>5?`<li class="muted">and ${r.rv.unk.length-5} more in step 6</li>`:""}</ul></div>`:""}
+    </div>`;
+  }).join("");
+  const tie=[["Which option would you regret not trying in ten years?",null],["Which choice is easier to undo? When two options tie, take the one that keeps more doors open.","gil"],["Would you still take the startup if the equity ended up worth $0?","fr"],["Who would you work with every day, and can you learn from them?","gil"],["Picture your first morning there. Excited, or does something feel too good to be true?","np"]];
+  return `<div class="verdict"><div class="eyebrow">Where your answers point</div><h2>${esc(lead.o.name)}</h2><p>${msg} ${close}</p>${goalLine?`<p>${goalLine}</p>`:""}<div class="chips">${conf}${lead.rv.warn.length?`<span class="pill warn">${lead.rv.warn.length} red flag${lead.rv.warn.length>1?"s":""} to resolve</span>`:""}</div>
+    <p class="small muted">A structured view of your own priorities, not an answer key. The scores are only as good as what you found out in step 6.</p></div>
+  <div class="split"><div>
+    <div class="panel" style="margin-bottom:14px"><div class="eyebrow">Ranking by weighted fit</div>${bars(rows.map(r=>({name:r.o.name,v:r.fit,tag:r.rv.hard.length?' <span class="pill bad">limit</span>':r.rv.bad.length?` <span class="pill warn">${r.rv.bad.length} flag${r.rv.bad.length>1?"s":""}</span>`:""})),rows.indexOf(lead))}</div>
+    ${goalTable?`<div style="margin-bottom:14px"><h3 style="margin-bottom:10px">How far each option moves you toward each goal</h3>${goalTable}</div>`:""}
+    <div class="cards">${cards}</div>
+  </div><aside>
+    ${h2h}
+    <div class="panel"><div class="eyebrow">Gut check</div>${gut}</div>
+    <div class="panel"><div class="eyebrow">Tie-breakers</div><ul class="clean">${tie.map(t=>`<li>${esc(t[0])}${t[1]?` <span class="small">(${srcLink(t[1])})</span>`:""}</li>`).join("")}</ul></div>
+  </aside></div>
+  <section class="group" style="margin-top:28px"><h3 style="margin-bottom:10px">Every score, side by side</h3>${heat}</section>
+  <section class="group" style="margin-top:28px"><h3 style="margin-bottom:10px">Sources behind the questions</h3><ul class="sources">${Object.keys(SRC).map(k=>`<li>${srcLink(k)}</li>`).join("")}</ul></section>
+  <section class="group" style="margin-top:28px"><div class="panel"><div><h3>Your data</h3><p class="small muted">Saved only in this browser. Copy it to keep a backup or move it to another device, then paste it back here to restore.</p></div>
+    <div class="actions"><button type="button" class="btn" data-act="copy" data-k="copy">Copy my data</button><button type="button" class="btn" data-act="import" data-k="import">Load pasted data</button><button type="button" class="btn danger" data-act="blank" data-k="blank2">${blankArm?"Click again to erase everything":"Erase and start blank"}</button></div>
+    <textarea class="io" id="io" aria-label="Pasted assessment data" placeholder="Paste data copied from this page, then press Load pasted data"></textarea></div></section>`;
+}
+
+/* ================= Events ================= */
+const NAV=new Set(["tab","cur","skipped","keep","goassess","copy"]);
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); if(!b)return;
+  const a=b.dataset.act, o=b.dataset.o?optById(b.dataset.o):null, v=b.dataset.v, g=b.dataset.g;
+  if(a!=="del")delArm=null; if(a!=="blank")blankArm=false;
+  switch(a){
+    case "tab": S.tab=v; window.scrollTo(0,0); break;
+    case "keep": S.example=false; break;
+    case "blank": if(!blankArm&&b.dataset.k==="blank2"){blankArm=true;render();return} S=blankState(); blankArm=false; toast("Started blank"); save(); render(); return;
+    case "goal": if(S.goals[g]!=null){delete S.goals[g];delete S.gTarget[g]} else S.goals[g]=Object.keys(S.goals).length?1:0; break;
+    case "grank": S.goals[g]=+v; break;
+    case "gtarget": S.gTarget[g]=S.gTarget[g]===+v?undefined:+v; if(S.gTarget[g]===undefined)delete S.gTarget[g]; break;
+    case "horizon": S.horizon=+v; break;
+    case "me": {const q=b.dataset.q,n=+v; S.me[q]=S.me[q]===n?null:n; break}
+    case "derive": S.w=deriveWeights(); S.tab="prio"; window.scrollTo(0,0); toast("Priorities set from your goals and answers"); break;
+    case "w": S.w[b.dataset.f]=+v; break;
+    case "add": {const n={id:uid(),name:archName(v)+" option",type:v,cash:"",hours:"",gut:null,notes:"",ans:{},man:{}}; S.opts.push(n); S.cur=n.id; toast("Added. Rename it and fill in pay and hours"); break}
+    case "gut": o.gut=o.gut===+v?null:+v; break;
+    case "del": if(delArm!==o.id){delArm=o.id;render();return} S.opts=S.opts.filter(x=>x.id!==o.id); delArm=null; toast("Removed"); break;
+    case "goassess": S.cur=o.id; S.tab="assess"; window.scrollTo(0,0); break;
+    case "cur": S.cur=o.id; break;
+    case "ans": {const q=b.dataset.q,n=+v; if(o.ans[q]===n)delete o.ans[q]; else o.ans[q]=n; break}
+    case "sc": {const f=b.dataset.f; if(o.man[f]===+v)delete o.man[f]; else o.man[f]=+v; break}
+    case "resetman": o.man={}; toast("Overrides cleared"); break;
+    case "skipped": showSkipped=!showSkipped; break;
+    case "copy": {const txt=JSON.stringify(S), io=document.getElementById("io");
+      const fb=()=>{io.value=txt;io.focus();io.select();toast("Copy the selected text below")};
+      try{navigator.clipboard.writeText(txt).then(()=>toast("Copied to clipboard"),fb)}catch(err){fb()} return}
+    case "import": {const io=document.getElementById("io"); try{const d=JSON.parse(io.value); if(!d||!d.w||!Array.isArray(d.opts)||!d.goals)throw 0; S=d; S.example=false; FIDS.forEach(f=>{if(S.w[f]==null)S.w[f]=2}); toast("Data loaded")}catch(err){toast("That text isn't data from this page. Copy it again and paste the whole thing.");return} break}
+  }
+  if(!NAV.has(a)&&a!=="import")S.example=false;
+  save(); render();
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.meNum){S.me[t.dataset.meNum]=t.value===""?"":+t.value; S.example=false; save(); return}
+  if(t.dataset.o&&t.dataset.f&&t.tagName!=="SELECT"){const o=optById(t.dataset.o); if(!o)return; const f=t.dataset.f; o[f]=(f==="cash"||f==="hours")?(t.value===""?"":+t.value):t.value; S.example=false; save()}
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.tagName==="SELECT"&&t.dataset.f==="type"){const o=optById(t.dataset.o); o.type=t.value; S.example=false; save(); render(); toast("Type changed. Step 6 now asks questions for "+archName(t.value).toLowerCase())}
+});
+render();
+</script>
+</body>
+</html>
